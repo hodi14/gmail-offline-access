@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Offline Gmail Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="viewer">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="logo-mark.png" alt="" width="32" height="32"  />
+        <h1>Offline Gmail</h1>
+        <span id="viewer-status-pill" class="pill muted">Loading</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="capture-now" class="btn small" type="button">Capture now</button>
+        <button id="lock-vault" class="btn small" type="button">Lock</button>
+        <button id="open-settings" class="btn small" type="button">Settings</button>
+        <button id="theme-toggle" class="btn small theme-toggle" type="button" aria-label="Switch between light and dark mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+        </button>
+        <div id="account-switcher" class="account-switcher" hidden>
+          <button id="account-button" class="account-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu"></button>
+          <div id="account-menu" class="account-menu" hidden>
+            <div id="account-items" role="menu" aria-label="Accounts"></div>
+            <p class="account-hint">To add an account, open it in Gmail while the vault is unlocked.</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <p id="viewer-message" class="message muted banner-message" role="status" aria-live="polite"></p>
+
+    <section id="not-initialized-panel" class="center-panel" hidden>
+      <div class="card narrow-card">
+        <h2>No vault yet</h2>
+        <p>Create a passphrase in setup to start saving rendered Gmail.</p>
+        <div class="button-row">
+          <button id="go-setup" class="btn primary" type="button">Start setup</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="locked-panel" class="center-panel" hidden>
+      <div class="card narrow-card passphrase-card">
+        <img class="logo logo-lock" src="logo.png" alt="Offline Gmail" width="144" height="137"  />
+        <h2>Vault locked</h2>
+        <p>Enter your passphrase to unlock. Decryption runs in this page; keys are cleared on lock.</p>
+        <div class="field">
+          <div class="passphrase-input">
+            <input id="unlock-passphrase" aria-label="Passphrase" placeholder="Passphrase" type="password" autocomplete="current-password" maxlength="1024" spellcheck="false" />
+            <button class="reveal-toggle" type="button" aria-label="Show passphrase">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" /><path class="slash" d="M4 4l16 16" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="button-row">
+          <button id="unlock-button" class="btn primary" type="button">Unlock</button>
+        </div>
+        <p id="unlock-message" class="message muted" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <main id="viewer-panel" class="viewer-layout" hidden>
+      <aside class="list-pane" aria-label="Captured conversations">
+        <div class="search-row">
+          <label class="sr-only" for="search-input">Search captured conversations</label>
+          <input id="search-input" type="search" placeholder="Search captured mail" maxlength="500" autocomplete="off" />
+        </div>
+        <button id="partial-filter" class="filter-chip" type="button" aria-pressed="false" hidden></button>
+        <p id="partial-hint" class="hint partial-hint" hidden>
+          Only the snippet of these is saved. Before you go offline, open the ones you need in Gmail
+          while the vault is unlocked. Opening an unread email marks it as read.
+        </p>
+        <p id="list-summary" class="list-summary"></p>
+        <ul id="conversation-list" class="conversation-list"></ul>
+      </aside>
+
+      <article id="detail-pane" class="detail-pane" aria-label="Conversation">
+        <div id="detail-empty" class="detail-empty">
+          <h2>Select a conversation</h2>
+          <p>
+            Partial rows contain only the Gmail list snippet. Open a thread in Gmail while unlocked
+            and capture again to save its messages.
+          </p>
+        </div>
+        <div id="detail-content" class="detail-content" hidden></div>
+      </article>
+    </main>
+
+    <div id="link-bar" class="link-bar" hidden role="alertdialog" aria-live="assertive">
+      <div class="link-bar-text">
+        <strong>Open external link?</strong>
+        <span id="link-host" class="link-host"></span>
+        <span id="link-warning" class="link-warning" hidden></span>
+        <span id="link-url" class="link-url"></span>
+      </div>
+      <div class="link-bar-actions">
+        <button id="link-open" class="btn small primary" type="button">Open in new tab</button>
+        <button id="link-cancel" class="btn small" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <script src="viewer.js" defer></script>
+  </body>
+</html>

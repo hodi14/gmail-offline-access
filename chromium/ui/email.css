@@ -1,0 +1,119 @@
+/* Stylesheet for sanitized email HTML inside the sandboxed viewer iframe. */
+
+:root {
+  color-scheme: light dark;
+  --email-bg: #ffffff;
+  --email-fg: #1f2937;
+  --email-muted: #475569;
+  --email-line: #d8dee6;
+  --email-soft: #f1f5fb;
+  --email-link: #0b57d0;
+  --email-blockquote: #c3c7cf;
+}
+
+/* Device setting, unless the user chose light. Keep both dark blocks identical. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --email-bg: #171b20;
+    --email-fg: #e3e6eb;
+    --email-muted: #bec6d0;
+    --email-line: #3b424c;
+    --email-soft: #20252c;
+    --email-link: #a8c7fa;
+    --email-blockquote: #5b6470;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --email-bg: #171b20;
+  --email-fg: #e3e6eb;
+  --email-muted: #bec6d0;
+  --email-line: #3b424c;
+  --email-soft: #20252c;
+  --email-link: #a8c7fa;
+  --email-blockquote: #5b6470;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--email-bg);
+  color: var(--email-fg);
+}
+
+body {
+  margin: 10px 12px;
+  font-family: "Google Sans", Roboto, system-ui, -apple-system, "Segoe UI", Ubuntu, Cantarell, "Noto Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+p {
+  margin: 0 0 0.7em;
+}
+
+blockquote {
+  margin: 0.6em 0;
+  padding: 0.2em 0.8em;
+  border-left: 3px solid var(--email-blockquote);
+  color: var(--email-muted);
+}
+
+pre,
+code {
+  font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--email-soft);
+  border-radius: 10px;
+  padding: 0.6em;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+table {
+  border-collapse: collapse;
+  max-width: 100%;
+}
+
+td,
+th {
+  padding: 0.2em 0.4em;
+  vertical-align: top;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--email-line);
+  margin: 1em 0;
+}
+
+a[data-link] {
+  color: var(--email-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+a:not([data-link]) {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+video,
+audio,
+iframe,
+object,
+embed,
+svg {
+  display: none;
+}

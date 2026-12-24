@@ -1,0 +1,27 @@
+{
+  "name": "gmail-offline-access",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Encrypted local snapshots of the Gmail you view, for offline reading. Makes no network requests of its own.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build.mjs && node --test tests/*.test.ts tests/*.test.mjs",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "dompurify": "^3.5.2",
+    "hash-wasm": "^4.13.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.33",
+    "@types/jsdom": "^27.0.0",
+    "@types/node": "^24.10.1",
+    "esbuild": "^0.28.2",
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^31.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Offline Access",
+  "description": "Encrypted local snapshots of the Gmail you view, for offline reading. Makes no network requests of its own.",
+  "version": "0.1.0",
+  "minimum_chrome_version": "116",
+  "incognito": "not_allowed",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "idle"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Gmail Offline Access",
+    "default_popup": "ui/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "ui/settings.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "open-viewer": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "Open the offline Gmail viewer"
+    },
+    "lock-vault": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Lock the vault and clear keys from memory"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'"
+  }
+}
